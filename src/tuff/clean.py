@@ -17,8 +17,11 @@
 """functions for manipulating and cleaning sql as a whole string"""
 
 import json
+import os
 import re
 import subprocess
+
+npx_cmd = "npx.cmd" if os.name == "nt" else "npx"
 
 
 def default_format(config, sql: str) -> str:
@@ -85,7 +88,7 @@ def _npx_external(input: str, *cmd: str):
 
     return (
         subprocess.run(
-            ["npx"] + list(cmd),
+            [npx_cmd] + list(cmd),
             input=input,
             text=True,
             capture_output=True,
