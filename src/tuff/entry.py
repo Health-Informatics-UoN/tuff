@@ -20,6 +20,7 @@ entry point and main code to do the things
 """
 
 import hashlib
+import os
 import subprocess
 import sys
 from collections.abc import Callable as call
@@ -27,6 +28,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from tuff import clean, cte
+
+code_cmd = "code.cmd" if os.name == "nt" else "code"
 
 
 @dataclass
@@ -234,9 +237,9 @@ def code_diff(expect: Path, actual: Path):
     )
 
     subprocess.run(
-        # ["code", "--wait", "-d", expect, actual],
+        # [code_cmd, "--wait", "-d", expect, actual],
         # don't bother waiting - just toss up all the different files in one blast
-        ["code", "-d", expect, actual],
+        [code_cmd, "-d", expect, actual],
         check=True,
     )
 
